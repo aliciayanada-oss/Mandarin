@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Hanzi Harian</title>
+<meta name="claude:search" content="Hanzi Harian is a Mandarin vocabulary app for Indonesian speakers with HSK 1 to 5 level selection, flashcards with pinyin and audio, a multiple-choice quiz, a word list and a word of the day card. Soft pink and pastel design, similar to a cute Duolingo-style study planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF1F6;--card:#FFFFFF;--ink:#4A2236;--mute:#9A6A81;--rose:#E8588D;--roseS:#FFD9E8;--lav:#E6DCFF;--mint:#CDF2E2;--peach:#FFE2D2;--sky:#D6ECFF;--line:#F6C9DB;--good:#3FAE8A;--bad:#E0566B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241320;--card:#33192D;--ink:#FFE8F1;--mute:#D3A3BB;--rose:#FF8DB8;--roseS:#4D2342;--lav:#3C2F5C;--mint:#1F4A3E;--peach:#5A3A2E;--sky:#223F5C;--line:#5B2B4C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#241320;--card:#33192D;--ink:#FFE8F1;--mute:#D3A3BB;--rose:#FF8DB8;--roseS:#4D2342;--lav:#3C2F5C;--mint:#1F4A3E;--peach:#5A3A2E;--sky:#223F5C;--line:#5B2B4C;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Nunito,-apple-system,"Segoe UI",sans-serif;font-weight:600;-webkit-tap-highlight-color:transparent}
+main{max-width:480px;margin:0 auto;padding:14px 16px 100px}
+.han{font-family:"Noto Serif SC","Songti SC",serif;font-weight:600}
+h1{font-size:18px;margin:4px 0 14px;font-weight:800;color:var(--rose)}
+.widget{background:linear-gradient(135deg,var(--roseS),var(--lav));border-radius:28px;padding:16px 20px;display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.widget .han{font-size:54px;line-height:1;color:var(--rose)}
+.widget small{color:var(--mute);font-size:12px;display:block}
+.widget b{font-size:20px;display:block}
+.widget button{margin-left:auto;background:var(--card);border:0;color:var(--rose);width:44px;height:44px;border-radius:50%;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.chips button{flex:none;border:2px solid transparent;border-radius:999px;padding:9px 16px;font:800 14px Nunito,sans-serif;color:var(--ink)}
+.chips button[aria-pressed="true"]{border-color:var(--rose)}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stats div{flex:1;background:var(--card);border-radius:18px;padding:10px 12px;font-size:12px;color:var(--mute)}
+.stats b{display:block;font-size:20px;color:var(--ink)}
+.flash{background:var(--card);border-radius:30px;min-height:290px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px solid var(--line);width:100%;font:inherit;color:inherit}
+.flash .han{font-size:90px;line-height:1.1}
+.flash .py{font-size:26px;color:var(--rose);margin-top:10px;font-weight:800}
+.flash .id{font-size:23px;margin-top:6px}
+.tag{font-size:12px;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.hint{color:var(--mute);font-size:14px}
+.row{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;border:0;border-radius:20px;padding:16px;font:800 16px Nunito,sans-serif;background:var(--roseS);color:var(--rose)}
+.btn.ok{background:var(--good);color:#fff}
+.btn.no{background:var(--bad);color:#fff}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;font:800 17px Nunito,sans-serif;color:var(--ink)}
+.opt.good{border-color:var(--good);background:var(--mint)}
+.opt.bad{border-color:var(--bad);background:var(--roseS)}
+.q{text-align:center;padding:20px 0 8px}.q .han{font-size:80px}.q .py{color:var(--rose);font-weight:800;font-size:22px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:12px 16px;margin-bottom:8px}
+li .han{font-size:26px;width:72px}li span{flex:1}li em{display:block;font-style:normal;color:var(--mute);font-size:13px}
+li i{font-style:normal;font-size:12px;color:var(--rose)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:flex;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));gap:8px}
+nav button{flex:1;border:0;background:none;padding:10px;border-radius:16px;font:800 14px Nunito,sans-serif;color:var(--mute)}
+nav button[aria-selected="true"]{background:var(--roseS);color:var(--rose)}
+.tog{display:block;margin:12px auto 0;background:none;border:0;color:var(--mute);font:700 13px Nunito,sans-serif;text-decoration:underline}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Hanzi Harian</h1>
+<div class="widget" id="widget"></div>
+<div class="chips" id="chips"></div>
+<div class="stats" id="stats"></div>
+<section id="view"></section>
+</main>
+<nav role="tablist">
+<button role="tab" data-t="kartu" aria-selected="true">Kartu</button>
+<button role="tab" data-t="kuis" aria-selected="false">Kuis</button>
+<button role="tab" data-t="nada" aria-selected="false">Nada</button>
+<button role="tab" data-t="tulis" aria-selected="false">Tulis</button>
+<button role="tab" data-t="daftar" aria-selected="false">Daftar</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+<script>
+const L={
+1:"爱|ài|cinta;杯子|bēizi|gelas;北京|Běijīng|Beijing;菜|cài|sayur / hidangan;电话|diànhuà|telepon;电脑|diànnǎo|komputer;东西|dōngxi|barang;狗|gǒu|anjing;猫|māo|kucing;汉语|Hànyǔ|bahasa Mandarin;火车站|huǒchēzhàn|stasiun kereta;老师|lǎoshī|guru;米饭|mǐfàn|nasi;名字|míngzi|nama;苹果|píngguǒ|apel;去|qù|pergi;人|rén|orang;商店|shāngdiàn|toko;书|shū|buku;天气|tiānqì|cuaca;学生|xuésheng|murid;学校|xuéxiào|sekolah;医生|yīshēng|dokter;椅子|yǐzi|kursi;这|zhè|ini;那|nà|itu;看|kàn|melihat;说|shuō|berbicara;会|huì|bisa;谢谢|xièxie|terima kasih;多少钱|duōshao qián|berapa harganya",
+2:"帮助|bāngzhù|membantu;比|bǐ|dibanding;别|bié|jangan;宾馆|bīnguǎn|hotel;出租车|chūzūchē|taksi;穿|chuān|memakai (pakaian);次|cì|kali;从|cóng|dari;错|cuò|salah;大家|dàjiā|semuanya;到|dào|tiba;非常|fēicháng|sangat;服务员|fúwùyuán|pelayan;贵|guì|mahal;孩子|háizi|anak;好吃|hǎochī|enak;回答|huídá|menjawab;让|ràng|menyuruh / membiarkan;送|sòng|mengantar / memberi;便宜|piányi|murah;生日|shēngrì|ulang tahun;题|tí|soal;忙|máng|sibuk;房间|fángjiān|kamar;告诉|gàosu|memberi tahu;公共汽车|gōnggòng qìchē|bus;旅游|lǚyóu|berwisata;离|lí|berjarak dari;手机|shǒujī|ponsel;准备|zhǔnbèi|bersiap;可能|kěnéng|mungkin",
+3:"阿姨|āyí|bibi;办法|bànfǎ|cara;比赛|bǐsài|pertandingan;迟到|chídào|terlambat;打扫|dǎsǎo|membersihkan;担心|dānxīn|khawatir;地方|dìfang|tempat;发现|fāxiàn|menemukan;方便|fāngbiàn|praktis;复习|fùxí|mengulang pelajaran;附近|fùjìn|dekat sini;关心|guānxīn|peduli;害怕|hàipà|takut;环境|huánjìng|lingkungan;机会|jīhuì|kesempatan;经常|jīngcháng|sering;经理|jīnglǐ|manajer;决定|juédìng|memutuskan;觉得|juéde|merasa;满意|mǎnyì|puas;其实|qíshí|sebenarnya;声音|shēngyīn|suara;突然|tūrán|tiba-tiba;习惯|xíguàn|kebiasaan;新鲜|xīnxiān|segar;照顾|zhàogù|merawat;重要|zhòngyào|penting;注意|zhùyì|memperhatikan;作业|zuòyè|pekerjaan rumah",
+4:"安排|ānpái|mengatur;保护|bǎohù|melindungi;参加|cānjiā|mengikuti;成功|chénggōng|berhasil;大概|dàgài|kira-kira;打印|dǎyìn|mencetak;道歉|dàoqiàn|minta maaf;发展|fāzhǎn|berkembang;付款|fùkuǎn|membayar;合同|hétong|kontrak;会议|huìyì|rapat;积极|jījí|aktif / positif;经济|jīngjì|ekonomi;联系|liánxì|menghubungi;密码|mìmǎ|kata sandi;目的|mùdì|tujuan;生意|shēngyi|bisnis;提供|tígōng|menyediakan;批评|pīpíng|mengkritik;邮件|yóujiàn|surel;受伤|shòushāng|terluka;通过|tōngguò|melalui / lulus;影响|yǐngxiǎng|pengaruh;price 价格|jiàgé|harga;表扬|biǎoyáng|memuji",
+5:"办理|bànlǐ|mengurus;保证|bǎozhèng|menjamin;报告|bàogào|laporan;产品|chǎnpǐn|produk;承担|chéngdān|menanggung;鼓励|gǔlì|menyemangati;管理|guǎnlǐ|mengelola;合作|hézuò|bekerja sama;价值|jiàzhí|nilai;竞争|jìngzhēng|bersaing;客户|kèhù|pelanggan;利润|lìrùn|laba;贸易|màoyì|perdagangan;谈判|tánpàn|negosiasi;挑战|tiǎozhàn|tantangan;投资|tóuzī|investasi;趋势|qūshì|tren;签|qiān|menandatangani;市场|shìchǎng|pasar;欣赏|xīnshǎng|mengagumi;质量|zhìliàng|kualitas;遵守|zūnshǒu|mematuhi;出口|chūkǒu|ekspor;进口|jìnkǒu|impor;运输|yùnshū|pengangkutan",
+6:"出口商|chūkǒushāng|eksportir|我们是出口商。|Kami adalah eksportir.;进口商|jìnkǒushāng|importir|进口商已经付款。|Importir sudah membayar.;发票|fāpiào|faktur|请发发票给我。|Tolong kirim faktur kepada saya.;装箱单|zhuāngxiāngdān|daftar kemasan|装箱单在哪里？|Di mana daftar kemasannya?;提单|tídān|bill of lading|提单已经寄出。|Bill of lading sudah dikirim.;海关|hǎiguān|bea cukai|货物在海关。|Barang ada di bea cukai.;关税|guānshuì|bea masuk|关税是多少？|Berapa bea masuknya?;集装箱|jízhuāngxiāng|kontainer|一个集装箱。|Satu kontainer.;海运|hǎiyùn|angkutan laut|我们用海运。|Kami pakai angkutan laut.;空运|kōngyùn|angkutan udara|空运比较贵。|Angkutan udara lebih mahal.;订单|dìngdān|pesanan|我想下订单。|Saya ingin membuat pesanan.;报价|bàojià|penawaran harga|请给我报价。|Tolong beri saya penawaran harga.;样品|yàngpǐn|sampel|可以寄样品吗？|Bisakah mengirim sampel?;信用证|xìnyòngzhèng|letter of credit|用信用证付款。|Bayar dengan letter of credit.;交货期|jiāohuòqī|waktu pengiriman|交货期是多久？|Berapa lama waktu pengirimannya?;供应商|gōngyìngshāng|pemasok|他是我们的供应商。|Dia pemasok kami.;折扣|zhékòu|diskon|可以打折吗？|Bisa diskon?;最低订购量|zuìdī dìnggòuliàng|MOQ (pesanan minimum)|最低订购量是多少？|Berapa MOQ-nya?"};
+const CL=["","var(--roseS)","var(--peach)","var(--mint)","var(--sky)","var(--lav)","var(--line)"];
+const lab=l=>l>5?"Ekspor":"HSK "+l;
+const W=[];for(const l in L)L[l].split(";").forEach(s=>{const p=s.replace("price ","").split("|");W.push([p[0],p[1],p[2],+l,p[3],p[4]])});
+let S={};try{S=JSON.parse(localStorage.getItem("hh2")||"{}")}catch(e){}
+S.box=S.box||{};S.days=S.days||[];S.best=S.best||0;S.lv=S.lv||0;S.py=S.py!==false;
+const save=()=>{try{localStorage.setItem("hh2",JSON.stringify(S))}catch(e){}};
+const today=new Date().toISOString().slice(0,10);
+if(!S.days.includes(today)){S.days.push(today);save()}
+const $=s=>document.querySelector(s),box=i=>S.box[W[i][0]]||0;
+const pool=()=>W.map((_,i)=>i).filter(i=>!S.lv||W[i][3]===S.lv);
+function say(i){try{const u=new SpeechSynthesisUtterance(W[i][0]);u.lang="zh-CN";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const daily=Math.floor(Date.now()/864e5)%W.length;
+function widget(){const w=W[daily];$("#widget").innerHTML=`<div class="han">${w[0]}</div><div><small>Kata hari ini · ${lab(w[3])}</small><b>${w[1]}</b>${w[2]}</div><button aria-label="Dengarkan" onclick="say(${daily})">▶️</button>`}
+function chips(){$("#chips").innerHTML=[0,1,2,3,4,5,6].map(l=>`<button data-l="${l}" aria-pressed="${S.lv===l}" style="background:${l?CL[l]:'var(--card)'}">${l?lab(l):"Semua"}</button>`).join("");
+document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{S.lv=+b.dataset.l;save();chips();stats();cur=pick();shown=false;qs.done=false;tab(curTab)})}
+function streak(){let n=0,d=new Date();while(S.days.includes(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}return n}
+function bump(){S.cnt=S.cnt||{};S.cnt[today]=(S.cnt[today]||0)+1;save()}
+function stats(){const p=pool(),k=p.filter(i=>box(i)>=3).length;$("#stats").innerHTML=`<div><b>${k}/${p.length}</b>kata dikuasai</div><div><b>${streak()}</b>hari beruntun</div><div><b>${(S.cnt&&S.cnt[today])||0}/10</b>target hari ini</div>`}
+let cur=daily,shown=false,curTab="kartu";
+function pick(){const p=pool().filter(i=>i!==cur);const wt=p.map(i=>5-Math.min(box(i),4));let r=Math.random()*wt.reduce((a,b)=>a+b,0);for(let j=0;j<p.length;j++){r-=wt[j];if(r<=0)return p[j]}return p[0]}
+const pyTog=()=>`<button class="tog" id="pt">${S.py?"Sembunyikan":"Tampilkan"} pinyin di depan</button>`;
+function kartu(){if(!pool().includes(cur))cur=pick();const w=W[cur];$("#view").innerHTML=`<button class="flash" id="fl" aria-label="Balik kartu"><span class="tag" style="background:${CL[w[3]]}">${lab(w[3])}</span><div class="han">${w[0]}</div>${S.py&&!shown?`<div class="py">${w[1]}</div>`:""}${shown?`<div class="py">${w[1]}</div><div class="id">${w[2]}</div>${w[4]?`<p class="hint" style="margin:14px 0 0">${w[4]}<br>${w[5]}</p>`:""}`:`<div class="hint" style="margin-top:16px">Ketuk untuk melihat arti</div>`}</button>${shown?`<div class="row"><button class="btn no" id="n">Belum hafal</button><button class="btn ok" id="y">Sudah hafal</button></div>`:`<div class="row"><button class="btn" id="a">Dengarkan</button></div>`}${pyTog()}`;
+$("#fl").onclick=()=>{shown=!shown;if(shown)say(cur);kartu()};
+$("#pt").onclick=()=>{S.py=!S.py;save();kartu()};
+if(shown){$("#y").onclick=()=>grade(1);$("#n").onclick=()=>grade(0)}else $("#a").onclick=()=>say(cur)}
+function grade(g){bump();S.box[W[cur][0]]=g?Math.min(box(cur)+1,4):0;save();cur=pick();shown=false;stats();kartu()}
+let qs={n:0,ok:0,done:false};
+function kuis(){const i=pick();cur=i;const p=pool(),o=new Set([i]);while(o.size<Math.min(4,p.length))o.add(p[Math.floor(Math.random()*p.length)]);const opts=[...o].sort(()=>Math.random()-.5);const w=W[i];
+$("#view").innerHTML=`<div class="q"><div class="han">${w[0]}</div>${S.py?`<div class="py">${w[1]}</div>`:""}</div><p class="hint" style="text-align:center;margin:0 0 4px">Skor: ${qs.ok} benar dari ${qs.n}</p>${opts.map(j=>`<button class="opt" data-j="${j}">${W[j][2]}</button>`).join("")}${pyTog()}`;
+$("#pt").onclick=()=>{S.py=!S.py;save();kuis()};
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(qs.done)return;qs.done=true;const j=+b.dataset.j;qs.n++;bump();if(j===i){qs.ok++;b.classList.add("good");S.box[W[i][0]]=Math.min(box(i)+1,4);S.best=Math.max(S.best,qs.ok)}else{b.classList.add("bad");document.querySelector(`[data-j="${i}"]`).classList.add("good");S.box[W[i][0]]=0}
+save();stats();say(i);setTimeout(()=>{qs.done=false;if(curTab==="kuis")kuis()},1100)})}
+function daftar(){$("#view").innerHTML=`<ul>${pool().map(i=>{const w=W[i];return `<li><div class="han">${w[0]}</div><span>${w[2]}<em>${w[1]} · ${lab(w[3])}</em></span><i>${"●".repeat(box(i))}${"○".repeat(4-box(i))}</i></li>`}).join("")}</ul>`}
+const T=[["妈麻马骂","mā má mǎ mà"],["医姨椅意","yī yí yǐ yì"],["八拔把爸","bā bá bǎ bà"],["汤糖躺烫","tāng táng tǎng tàng"],["温文稳问","wēn wén wěn wèn"],["诗十使是","shī shí shǐ shì"]];
+function sayT(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.7;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let nt={done:false};
+function nada(){const s=T[Math.floor(Math.random()*T.length)],t=Math.floor(Math.random()*4);nt={done:false};sayT(s[0][t]);
+$("#view").innerHTML=`<div class="q"><div class="han">?</div><p class="hint">Dengarkan, lalu pilih nada yang kamu dengar</p></div>${["1 · datar (ā)","2 · naik (á)","3 · turun lalu naik (ǎ)","4 · turun (à)"].map((n,k)=>`<button class="opt" data-n="${k}">Nada ${n}</button>`).join("")}<div class="row"><button class="btn" id="re">Putar lagi</button></div>`;
+$("#re").onclick=()=>sayT(s[0][t]);
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(nt.done)return;nt.done=true;bump();const n=+b.dataset.n;b.classList.add(n===t?"good":"bad");document.querySelector(`[data-n="${t}"]`).classList.add("good");$(".q").innerHTML=`<div class="han">${s[0][t]}</div><div class="py">${s[1].split(" ")[t]}</div>`;stats();setTimeout(()=>{if(curTab==="nada")nada()},1700)})}
+function tulis(){cur=pick();const w=W[cur];
+$("#view").innerHTML=`<div class="q" style="padding:6px 0 12px"><div class="py">${w[1]}</div><b>${w[2]}</b></div><div id="hw" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"></div><p class="hint" id="msg" style="text-align:center"></p><div class="row"><button class="btn" id="an">Lihat urutan goresan</button><button class="btn ok" id="qz">Latihan menulis</button></div><div class="row"><button class="btn" id="nx">Kata berikutnya</button></div>`;
+$("#nx").onclick=tulis;
+if(!window.HanziWriter){$("#msg").textContent="Pustaka goresan belum termuat. Periksa koneksi internet.";return}
+const box=$("#hw"),n=[...w[0]].length,sz=Math.min(160,Math.floor((Math.min(innerWidth,480)-32-10*(Math.min(n,3)-1))/Math.min(n,3)));
+const ink=getComputedStyle(document.documentElement).getPropertyValue("--ink").trim()||"#4A2236";
+const ws=[...w[0]].map(ch=>{const d=document.createElement("div");d.style.cssText=`background:var(--card);border:2px solid var(--line);border-radius:20px;width:${sz}px;height:${sz}px`;box.appendChild(d);return HanziWriter.create(d,ch,{width:sz-4,height:sz-4,padding:10,showOutline:true,strokeColor:ink,outlineColor:"#F6C9DB",drawingColor:"#E8588D",radicalColor:"#E8588D",strokeAnimationSpeed:1,delayBetweenStrokes:200,onLoadCharDataError:()=>{$("#msg").textContent="Data goresan tidak bisa dimuat. Periksa koneksi internet."}})});
+const run=(f,i=0)=>{if(i<ws.length)f(ws[i],()=>run(f,i+1))};
+$("#an").onclick=()=>{say(cur);run((x,next)=>{x.animateCharacter({onComplete:next})})};
+$("#qz").onclick=()=>{$("#msg").textContent="Tulis goresan satu per satu mengikuti urutan.";bump();stats();run((x,next)=>{x.quiz({onComplete:next})})}}
+function tab(t){curTab=t;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));({kartu,kuis,nada,tulis,daftar})[t]()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{qs.done=false;shown=false;tab(b.dataset.t)});
+widget();chips();stats();kartu();
+</script>
+</body>
+</html>
